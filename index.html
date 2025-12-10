@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piyush Chavan | Game Developer</title>
+  <!-- Fonts and Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-dark: #11131a;
+      --card-dark: rgba(40,46,62,0.72);
+      --accent: #42a5f5;
+      --accent-glow: #00ffe7;
+      --accent-gradient: linear-gradient(90deg, #09afff 0%, #7f3cff 100%);
+      --glass-bg: rgba(36,40,55,0.46);
+      --glass-blur: blur(11px);
+      --highlight: #242acf;
+      --text-primary: #fff;
+      --text-muted: #abb5c4;
+      --shadow: 0 2px 28px 0 #007afd18;
+      --border-radius: 17px;
+      --transition: 0.23s cubic-bezier(.77,.12,.34,.87);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 60% 20%, #23243a44 27%, #181b22 84%), var(--bg-dark);
+      color: var(--text-primary);
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header {
+      text-align: center;
+      padding: 3.1rem 1rem 2rem 1rem;
+      background: linear-gradient(105deg, #0e1627dd 55%, #18182b 90%);
+      position: relative;
+      overflow: hidden;
+    }
+    header::after {
+      content: '';
+      background: radial-gradient(ellipse 45% 80% at 55% 0%, #0ae3ff18 0%, transparent 94%);
+      position: absolute; left:0; right:0; top:0; bottom:0; z-index:0;
+    }
+    header h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      margin-bottom: .4rem;
+      letter-spacing: 1.5px;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      z-index: 1;
+    }
+    header p {
+      font-size: 1.3rem;
+      color: var(--accent-glow);
+      position: relative;
+      z-index: 1;
+    }
+    section {
+      max-width: 980px;
+      margin: 2.7rem auto 0 auto;
+      padding: 2rem 1.5rem;
+    }
+    .job-title {
+      text-align: center;
+      background: var(--glass-bg);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 2.6rem;
+      position: relative;
+      backdrop-filter: var(--glass-blur);
+      animation: pop-in .8s cubic-bezier(.28,.61,.47,1.16) both;
+    }
+    .job-title:before {
+      content: '';
+      position: absolute; bottom:0; left:48%; right:0; height:2px;
+      background: linear-gradient(90deg,transparent,var(--accent-glow),transparent);
+      filter: blur(3px);
+    }
+    .job-title h2 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      margin:0;
+      background-image: var(--accent-gradient);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+    .about-me, .skills, .slider-wrap, .experience, .education, .contact {
+      background: var(--glass-bg);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 2.4rem;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: var(--glass-blur);
+      animation: fade-in-section 1.1s both;
+    }
+    @keyframes pop-in {
+      0% { opacity: 0; transform: scale(.92) translateY(40px);}
+      100% { opacity: 1; transform: none;}
+    }
+    @keyframes fade-in-section {
+      from {opacity:0; transform: translateY(55px);}
+      to {opacity:1; transform: none;}
+    }
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+    ul.skills-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.8rem;
+      padding:0;
+    }
+    ul.skills-list li {
+      background: rgba(66,165,245,0.10);
+      border: 1.2px solid #232b4255;
+      color: var(--accent);
+      padding: 0.64rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: background 0.17s, transform 0.18s;
+      text-align: center;
+      cursor: default;
+      box-shadow: 0 2px 18px 0 #0ae3ff09;
+      position: relative;
+      overflow: hidden;
+    }
+    ul.skills-list li:hover {
+      background: var(--accent-gradient);
+      color: #fff;
+      transform: scale(1.06) translateY(-2px);
+      z-index:1;
+      box-shadow: 0 4px 40px 0 #00ffe733;
+    }
+    .slider-wrap {
+      margin-bottom:2.7rem;
+      padding: 0;
+      box-shadow: var(--shadow);
+    }
+    .slider-header {
+      padding:1.5rem 1.5rem 0.2rem 1.5rem;
+      position:relative;
+      z-index:2;
+    }
+    .slider {
+      position: relative;
+      min-height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+      margin: 0;
+      z-index:1;
+      perspective: 1200px;
+    }
+    .slide {
+      background: var(--card-dark);
+      border-radius: 23px;
+      box-shadow: 0 2px 40px 0 #00b4ff11;
+      min-width: 340px;
+      max-width: 470px;
+      width: 98%;
+      opacity: 0;
+      padding: 2.3rem 1.8rem;
+      position: absolute;
+      left:50%;
+      top:0;
+      transform: translate(-50%, 0) scale(.92) rotateY(17deg);
+      z-index: 1;
+      filter: blur(2.1px);
+      pointer-events: none;
+      transition: all 0.77s cubic-bezier(.69,0,.18,1.13);
+      border: 0.7px solid #242acf11;
+      box-sizing: border-box;
+    }
+    .slide.active {
+      z-index: 2;
+      opacity: 1;
+      pointer-events: all;
+      transform: translate(-50%, 0) scale(1.02) rotateY(-2deg);
+      filter: none;
+      backdrop-filter: var(--glass-blur);
+      border: 1.1px solid #00ffe733;
+      animation: slidepop .7s cubic-bezier(.36,2,.54,1.08);
+    }
+    .slide.next, .slide.prev {
+      z-index:1;
+      opacity: .67;
+      pointer-events: none;
+      transform: translate(-68%, 0) scale(.98) rotateY(-36deg);
+      filter: blur(6.3px) brightness(.86) grayscale(.47);
+    }
+    .slide.prev { left:27%; }
+    .slide.next { left:73%; transform: translate(-32%,0) scale(.98) rotateY(36deg); }
+    @keyframes slidepop {
+      0% { transform: translate(-50%,60px) scale(.92) rotateY(-24deg);}
+      80% { transform: translate(-50%, -8px) scale(1.09) rotateY(-3deg);}
+      100% { transform: translate(-50%,0) scale(1.02) rotateY(-2deg);}
+    }
+    .slide h3 {
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.42rem;
+      letter-spacing:0.02em;
+    }
+    .slide p { color: var(--text-muted); margin-bottom: 0.7rem;}
+    .slide a {
+      font-weight: 500;
+      border-radius: 40px;
+      padding: 0.44rem 0.92rem;
+      gap: 8px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      background: linear-gradient(90deg,#232b42 0%, #242acf22 100%);
+      margin-top: 0.5rem;
+      color: var(--accent);
+      transition: background 0.17s, color 0.15s, transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 1px 9px #00ffe712;
+    }
+    .slide a:hover {
+      background: var(--accent-gradient);
+      color: #fff;
+      transform: translateY(-2.5px) scale(1.10) rotate(-3deg);
+      box-shadow: 0 6px 28px 0 var(--accent-glow);
+    }
+    .slider-btn {
+      border: none;
+      background: var(--glass-bg);
+      color: var(--accent);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      margin:0 1.2rem;
+      font-size: 2rem;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      box-shadow: 0 2px 12px #00ffe722;
+      z-index: 33;
+      transition: background 0.13s, color 0.12s, box-shadow 0.13s;
+      outline: none;
+      opacity: 0.85;
+      border: 1.3px solid #00ffe782;
+      backface-visibility: hidden;
+    }
+    .slider-btn:active { transform: translateY(-50%) scale(.97);}
+    .slider-btn.left { left: -10px;}
+    .slider-btn.right { right: -10px;}
+    .slider-btn:hover {
+      background: var(--accent-gradient);
+      color: #fff;
+      box-shadow: 0 2px 40px #00ffe755;
+      opacity:1;
+    }
+    .slider-dots {
+      display: flex;
+      gap: 9px;
+      justify-content: center;
+      padding:12px 0 2px 0;
+      margin-bottom: 0.5rem;
+    }
+    .slider-dot {
+      width: 13px; height: 13px;
+      border-radius: 50%;
+      background: #212acf41;
+      border: 2px solid #42a5f5cc;
+      cursor: pointer;
+      transition: background 0.17s, border-color 0.13s;
+    }
+    .slider-dot.active {
+      background: var(--accent-gradient);
+      border-color: #00ffe7;
+      box-shadow: 0 1px 6px #00ffe769;
+    }
+    .experience .project-item, .education .project-item {
+      border-bottom: 1.5px solid #212acf12;
+      margin-bottom: 2px;
+      padding-bottom: 0.8rem;
+    }
+    .project-item:last-child { border-bottom: none;}
+    .project-item h3 {
+      font-size:1.1rem;
+      font-weight:600;
+      color:var(--accent);
+    }
+    .project-item a {
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 40px;
+      padding: 0.44rem 0.9rem;
+      background: rgba(66,165,245,0.10);
+      margin-top: 0.7rem;
+      gap: 8px;
+      border: 1px solid transparent;
+      color: var(--accent);
+      transition: background 0.22s, color 0.2s, border-color 0.2s, transform 0.14s;
+    }
+    .project-item a:hover {
+      background: var(--accent-gradient);
+      color: #fff;
+      border-color: var(--accent);
+      transform: translateY(-2px) scale(1.07);
+      box-shadow: 0 6px 28px 0 #00ffe777;
+      text-shadow: none;
+    }
+    .contact-icons {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      font-size: 2.1rem;
+      margin-top:1.2rem;
+      justify-content: flex-start;
+    }
+    .contact-icons a {
+      color: var(--text-muted);
+      background: #23272f;
+      border-radius: 50%;
+      width: 48px; height:48px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 16px #00ffe713;
+      transition: background 0.19s, color 0.19s, transform 0.13s;
+    }
+    .contact-icons a:hover {
+      color:var(--accent-glow);
+      background: var(--accent-gradient);
+      transform: scale(1.14) rotate(-8deg);
+      text-shadow: none;
+    }
+    footer {
+      background: var(--glass-bg);
+      color: var(--text-muted);
+      text-align: center;
+      padding: 1.35rem;
+      font-size:.99rem;
+      border-radius: var(--border-radius) var(--border-radius) 0 0;
+      margin-top: 2.7rem;
+    }
+    @media (max-width:950px){
+      section{padding:1.2rem 0.9rem;}
+      .slider-header{padding-left:0.7rem;padding-right:0.7rem;}
+    }
+    @media (max-width:600px){
+      .slider{min-height:290px;}
+      .slide{min-width:200px;max-width:96vw;padding:1.1rem 0.7rem;}
+      .about-me,.skills,.slider-wrap,.experience,.education,.contact,.job-title{border-radius:10px;}
+      header{padding:2.2rem 0.6rem 1rem 0.6rem;}
+      header h1{font-size:1.6rem;}
+    }
+    body > *:not(#game-bg) { position:relative; z-index:1; }
+    #game-bg {
+      position: fixed;
+      left: 0; top: 0; width: 100vw; height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 60% 20%,#64b5f633 14%,transparent 78%),
+                  radial-gradient(circle at 22% 85%,#9f39ff22 5%,transparent 69%);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game-bg"></canvas>
+  <script>
+    // Animated stars particle background
+    const c = document.getElementById('game-bg');
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    const ctx = c.getContext('2d'), n = 78, stars = [];
+    function randomStar() {
+      return { x: Math.random()*c.width, y: Math.random()*c.height,
+        alpha: 0.4 + 0.6*Math.random(), radius:0.7+Math.random(), speed:0.1+Math.random()*0.27 };
+    }
+    function drawStars() {
+      ctx.clearRect(0,0,c.width,c.height);
+      for (let s of stars) {
+        ctx.globalAlpha = s.alpha;
+        ctx.beginPath();
+        ctx.arc(s.x,s.y,s.radius,0,Math.PI*2);
+        ctx.fillStyle = "#47def6";
+        ctx.shadowColor = "#39f8ff";
+        ctx.shadowBlur = 8*s.alpha;
+        ctx.fill();
+        s.y += s.speed; if (s.y > c.height) s.y = 0;
+      }
+      ctx.globalAlpha = 1.0;
+      requestAnimationFrame(drawStars);
+    }
+    c.width=window.innerWidth;c.height=window.innerHeight;
+    for(let i=0;i<n;i++)stars.push(randomStar());
+    drawStars();
+    window.addEventListener('resize',()=>{c.width=window.innerWidth;c.height=window.innerHeight;});
+  </script>
+  <header>
+    <h1>Piyush Chavan</h1>
+    <p>Unreal Engine & Unity Game Developer</p>
+  </header>
+  <section class="job-title">
+    <h2>Gameplay Programmer | PC, Mobile & VR Specialist</h2>
+  </section>
+  <section class="about-me">
+    <h2 class="section-title">About Me</h2>
+    <p>
+      Hi, I'm <strong>Piyush Chavan</strong>, an Unreal Engine developer with <strong>2.5 years</strong> of
+      experience building immersive and interactive games. I specialize in gameplay programming using
+      <strong>Blueprints</strong> and <strong>C++</strong>, with a strong focus on performance optimization,
+      physics-based mechanics, and real-time rendering.
+    </p>
+    <p>
+      I've worked on a variety of <strong>PC</strong>, <strong>mobile</strong>, and <strong>VR</strong> projects,
+      consistently pushing the boundaries of real-time development. Additionally, I have <strong>1 year of
+      experience working with Unity</strong> on 2D and 3D games.
+    </p>
+  </section>
+  <section class="skills">
+    <h2 class="section-title">Skills</h2>
+    <ul class="skills-list">
+      <li>Unreal Engine (Blueprints & C++)</li>
+      <li>Unity Engine (C# & Bolt)</li>
+      <li>Game Physics & Mechanics</li>
+      <li>Performance Optimization</li>
+      <li>VR Development</li>
+      <li>Mobile Game Development</li>
+      <li>Git & Version Control</li>
+      <li>Vehicle Rigging (Blender)</li>
+    </ul>
+  </section>
+  <section class="slider-wrap" id="clients-section">
+    <div class="slider-header"><h2 class="section-title">Client Projects</h2></div>
+    <div class="slider" id="client-slider">
+      <button class="slider-btn left" id="client-prev"><i class="fas fa-chevron-left"></i></button>
+      <!-- ...client project slides... -->
+      <!-- Slides unchanged for brevity (see previous code)—paste your slides here -->
+      <div class="slide" data-index="0">
+        <h3>JTN – Dayan Slayer</h3>
+        <p>
+          Jaadu Teri Nazar is a 2D platformer game inspired by the popular Star Plus show, with magic, drama, enemies,
+          and progressive story-driven levels for fans and newcomers alike.
+        </p>
+        <a href="https://play.google.com/store/apps/details?id=com.GameInstitute.JaaduTeriNazar&hl=en_US" target="_blank">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" style="height:30px;">
+        </a>
+      </div>
+      <div class="slide" data-index="1">
+        <h3>Games Baba Island</h3>
+        <p>
+          VR amusement park in Unreal Engine: rollercoasters, mini-games (horror house), rock climbing, and more, all designed for intuitive, joyful VR play.
+        </p>
+        <a href="https://www.youtube.com/watch?v=4KyBBOeaS7g" target="_blank">
+          <img src="https://img.icons8.com/color/24/youtube-play.png" alt="YouTube" /> Watch Gameplay Video
+        </a>
+      </div>
+      <div class="slide" data-index="2">
+        <h3>School VR</h3>
+        <p>
+          Educational VR built in Unity, simulating classrooms and labs. Lets students conduct science practicals
+          interactively and safely—modern digital learning reimagined.
+        </p>
+      </div>
+      <div class="slide" data-index="3">
+        <h3>ITI Simulation</h3>
+        <p>
+          Highly interactive VR training with real-world ITI workshop accuracy, built in Unreal Engine 5.
+          Available as open source for hands-on trade skill practice.
+        </p>
+        <a href="https://github.com/1cecubee/VR_ITI_Simulation" target="_blank">
+          <i class="fab fa-github"></i> View Source on GitHub
+        </a>
+      </div>
+      <button class="slider-btn right" id="client-next"><i class="fas fa-chevron-right"></i></button>
+    </div>
+    <div class="slider-dots" id="client-dots"></div>
+  </section>
+  <section class="slider-wrap" id="self-section">
+    <div class="slider-header"><h2 class="section-title">Self Projects</h2></div>
+    <div class="slider" id="self-slider">
+      <button class="slider-btn left" id="self-prev"><i class="fas fa-chevron-left"></i></button>
+      <!-- ...self project slides... -->
+      <div class="slide" data-index="0">
+        <h3>Zombie Shooter Game</h3>
+        <p>
+          Zone-based Unreal Engine shooter; survive endless waves of zombies, manage resources, and
+          use tactical play to progress in challenging island zones.
+        </p>
+        <a href="https://github.com/1cecubee/ShooterGame" target="_blank">
+          <i class="fab fa-github"></i> View Source on GitHub
+        </a>
+      </div>
+      <div class="slide" data-index="1">
+        <h3>VR Heart Dissection</h3>
+        <p>
+          Cutting-edge VR experience for education—explore, dissect, and learn heart anatomy interactively,
+          plus quiz systems for self-testing, all built in Unreal Engine.
+        </p>
+        <a href="https://github.com/1cecubee/VR_HeartDissection_Simulation" target="_blank">
+          <i class="fab fa-github"></i> View Source on GitHub
+        </a>
+      </div>
+      <div class="slide" data-index="2">
+        <h3>Flight Locomotion</h3>
+        <p>
+          Realistic, physics-driven flight mechanics for VR and PC: lift/drag/gravity/controls with true-to-life, immersive feel (Unreal Engine).
+        </p>
+        <a href="https://github.com/1cecubee/Flight_Locomotion" target="_blank">
+          <i class="fab fa-github"></i> View Source on GitHub
+        </a>
+      </div>
+      <div class="slide" data-index="3">
+        <h3>Super Space Shooter</h3>
+        <p>
+          Fast-paced 2D Unity arcade; dodge, fight enemy waves, and defeat bosses in a vibrant shoot-’em-up, inspired by classic mobile games.
+        </p>
+        <a href="https://github.com/1cecubee/SuperSpaceShooter" target="_blank">
+          <i class="fab fa-github"></i> View Source on GitHub
+        </a>
+      </div>
+      <button class="slider-btn right" id="self-next"><i class="fas fa-chevron-right"></i></button>
+    </div>
+    <div class="slider-dots" id="self-dots"></div>
+  </section>
+  <section class="experience">
+    <h2 class="section-title">Experience</h2>
+    <div class="project-item">
+      <h3>
+        Game Developer Intern
+        <a href="https://www.gameinstituteindia.com/" target="_blank">@Game Institute</a> – Unreal Engine & Unity
+      </h3>
+      <p><strong>Duration:</strong> Feb 2024 – Aug 2024</p>
+      <p>
+        - Worked on Unreal Engine VR projects.<br>
+        - Created an arcade car game in Unity via a YouTube livestream series (6 episodes, ~4hrs each).<br>
+      </p>
+      <a href="https://www.youtube.com/watch?v=mbsaIOYuCp8&list=PLb0i3eeNoiCj--YFgDD3SLDqCXlJ3tco6" target="_blank">
+        <img src="https://img.icons8.com/color/24/youtube-play.png" alt="YouTube">
+        LiveStream Link
+      </a>
+    </div>
+    <div class="project-item">
+      <h3>
+        Unreal Engine Game Developer
+        <a href="https://www.gameinstituteindia.com/" target="_blank">@Game Institute</a>
+      </h3>
+      <p><strong>Duration:</strong> Sept 2024 – Present</p>
+    </div>
+  </section>
+  <!-- Education section placed after Experience -->
+  <section class="education">
+    <h2 class="section-title">Education</h2>
+    <div class="project-item">
+      <h3>CareerSure - Game Development</h3>
+      <p><strong>Institute:</strong> Game Institute India</p>
+      <p><strong>Duration:</strong> 2022 – 2024</p>
+    </div>
+       <div class="project-item">
+      <h3>HSC - Science</h3>
+      <p><strong>College:</strong> Ramnarain Ruia College,Matunga,Mumbai</p>
+      <p><strong>Duration:</strong> 2019 – 2021</p>
+    </div>
+         <div class="project-item">
+      <h3>SSC </h3>
+      <p><strong>School:</strong> Dominic Savio Vidyalaya,Ghatkopar,Mumbai</p>
+      <p><strong>Duration:</strong> 2018 – 2019</p>
+    </div>
+    <!-- Add more degrees/certifications as needed -->
+  </section>
+<section class="contact">
+  <h2 class="section-title">Contact</h2>
+  <div style="display: flex; flex-direction: column; gap: 1rem;">
+    <div style="display: flex; align-items: center; gap: 0.6rem; font-size: 1.2rem;">
+      <i class="fas fa-envelope" style="color: var(--accent); font-size: 1.3rem;"></i>
+      <a href="mailto:chavanpiyush1217@gmail.com" style="color: var(--accent); text-decoration: none;">
+        chavanpiyush1217@gmail.com
+      </a>
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.6rem; font-size: 1.2rem;">
+      <i class="fas fa-phone" style="color: var(--accent); font-size: 1.3rem;"></i>
+      <a href="tel:+919021234567" style="color: var(--accent); text-decoration: none;">
+        +91 8104453491
+      </a>
+    </div>
+    <div class="contact-icons" style="margin-top: 1rem;">
+      <a href="https://www.linkedin.com/in/piyush-chavan-7a9aa7242/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a href="https://github.com/1cecubee" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://discordapp.com/users/990161697232785498" target="_blank" title="Discord"><i class="fab fa-discord"></i></a>
+    </div>
+  </div>
+</section>
+
+  <footer>
+    <p>&copy; 2025 Piyush Chavan. All rights reserved.</p>
+  </footer>
+  <script>
+    // ---- SLIDER LOGIC -----
+    function sliderInit(sliderId, btnPrevId, btnNextId, dotsId) {
+      const slider = document.getElementById(sliderId);
+      const slides = Array.from(slider.querySelectorAll('.slide'));
+      const prev = document.getElementById(btnPrevId);
+      const next = document.getElementById(btnNextId);
+      let current = 0;
+
+      function render() {
+        slides.forEach((s, idx) => {
+          s.classList.remove('active','next','prev');
+          if(idx === current) s.classList.add('active');
+          else if(idx === current-1) s.classList.add('prev');
+          else if(idx === current+1) s.classList.add('next');
+          else s.classList.remove('prev','next','active');
+        });
+        prev.disabled = (current === 0);
+        next.disabled = (current === slides.length-1);
+        if (dotsId) updateDots();
+      }
+      function goto(idx) {
+        current = Math.max(0, Math.min(slides.length-1, idx));
+        render();
+      }
+      prev.onclick = ()=>goto(current-1);
+      next.onclick = ()=>goto(current+1);
+
+      // Swipe for mobile (RTL/LTR)
+      let touchStartX = null;
+      slider.addEventListener('touchstart', e=>{
+        touchStartX = e.changedTouches[0].screenX;
+      },{passive:true})
+      slider.addEventListener('touchend', e=>{
+        if(touchStartX == null) return;
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        if(Math.abs(dx) > 47) {
+          if(dx < 0) goto(current+1);
+          else goto(current-1);
+        }
+        touchStartX = null;
+      }, {passive:true});
+      // Parallax on mousemove
+      slider.addEventListener('mousemove', (e)=>{
+        if(window.innerWidth<700) return;
+        slides.forEach((slide, idx)=>{
+          if(idx!==current) return;
+          const rect = slide.getBoundingClientRect();
+          const cX = e.clientX - rect.left;
+          const cY = e.clientY - rect.top;
+          slide.style.transform = `translate(-50%,0) scale(1.02) rotateY(${
+            -2 + (cX-rect.width/2)/rect.width*9
+          }deg) rotateX(${
+            (cY-rect.height/2)/rect.height*3
+          }deg)`;
+        })
+      });
+      slider.addEventListener('mouseleave', ()=>{
+        slides.forEach((slide, idx)=>{
+          slide.style.transform = '';
+        });
+      });
+      // Pagination dots
+      function updateDots() {
+        const dots = document.getElementById(dotsId);
+        dots.innerHTML='';
+        for(let i=0;i<slides.length;++i){
+          const dot = document.createElement('div');
+          dot.className='slider-dot'+(i===current?' active':'');
+          dot.onclick=()=>goto(i);
+          dots.appendChild(dot);
+        }
+      }
+      render();
+    }
+    sliderInit('client-slider', 'client-prev', 'client-next', 'client-dots');
+    sliderInit('self-slider', 'self-prev', 'self-next', 'self-dots');
+
+    // Fade-in on scroll for other sections
+    document.addEventListener("DOMContentLoaded", function() {
+      const fadeSections = document.querySelectorAll('.about-me, .skills, .slider-wrap, .experience, .education, .contact');
+      const observer = new window.IntersectionObserver(function(entries){
+        entries.forEach(entry=>{
+          if(entry.isIntersecting) {
+            entry.target.style.opacity="1";
+            entry.target.style.transform="none";
+            observer.unobserve(entry.target);
+          }
+        });
+      },{ threshold:.18 });
+      fadeSections.forEach(el=>{
+        el.style.opacity="0";
+        el.style.transform="translateY(33px)";
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>
